@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lámpara Interactiva — Art Canvas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="app-container">
+    
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="ui-overlay">
+      
+      <header class="top-bar">
+        <div class="brand-block">
+          <h1>Lámpara Interactiva</h1>
+          <p class="subtitle">Interfaz Sinestésica</p>
+        </div>
+
+        <div class="button-group">
+          <select id="selectTheme" class="select-styled select-topbar">
+            <option value="auto">Tema: Automático</option>
+            <option value="light">Tema: Día</option>
+            <option value="dark">Tema: Noche</option>
+          </select>
+
+          <button id="btnConnectSerial" class="btn btn-outline">
+            <svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 7V2"/><path d="M15 7V2"/><path d="M6 7h12v5a6 6 0 0 1-12 0z"/></svg>
+            <span>Arduino</span>
+          </button>
+          
+          <button id="btnToggleMic" class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>
+            <span>Micrófono</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="hudContainer" class="bottom-hud">
+        <section class="card hud-card-container">
+          
+          <div class="hud-header" id="hudToggleBtn">
+            <span class="hud-title">Panel Interactivo</span>
+            <button class="btn-collapse" id="collapseIcon">▲ Ocultar</button>
+          </div>
+
+          <div class="hud-content">
+            
+            <div class="circle-section">
+              <h2>Rosa Cromática</h2>
+              <div class="circle-wrapper">
+                <canvas id="chromaticCanvas" width="170" height="170"></canvas>
+              </div>
+              <div class="pot-simulator">
+                <label for="sliderPotSim" id="lblPotTitle">Selector de color:</label>
+                <input type="range" id="sliderPotSim" min="0" max="1023" value="512">
+                <button id="btnToggleManual" class="btn-action btn-mode-toggle">Cambiar a Modo Manual</button>
+              </div>
+            </div>
+
+            <div class="diagnostic-section">
+              <h2>Diagnóstico</h2>
+              
+              <div class="metrics-grid">
+                <div class="metric">
+                  <span class="label">Emoción:</span>
+                  <span id="txtEmotion" class="value highlight">En Espera...</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Género iTunes:</span>
+                  <span id="txtGenre" class="value-sm">—</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Volumen:</span>
+                  <span id="txtVolume" class="value">0 dB</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Color RGB:</span>
+                  <div class="color-preview-container">
+                    <span id="colorBox" class="color-box"></span>
+                    <span id="txtColorRGB" class="value-sm">RGB(148, 163, 184)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="advanced-controls">
+                
+                <div class="action-row">
+                  <button id="btnRecalibrate" class="btn-action" title="Volver a analizar el entorno">
+                    <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.23-5.19"/></svg>
+                    <span>Recalibrar Atmósfera</span>
+                  </button>
+                </div>
+
+                <div class="control-row">
+                  <label for="selectTransition">Efecto:</label>
+                  <select id="selectTransition" class="select-styled">
+                    <option value="fade">Suave (Fade)</option>
+                    <option value="pulse">Pulso (Beat)</option>
+                    <option value="wave">Marea (Chaser)</option>
+                    <option value="breath">Respiración</option>
+                    <option value="sparkle">Estrellas</option>
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <label for="selectPalette">Paleta:</label>
+                  <select id="selectPalette" class="select-styled">
+                    <option value="default">Estándar</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                    <option value="organic">Orgánica</option>
+                    <option value="monochrome">Monocromática</option>
+                  </select>
+                </div>
+
+                <div class="control-row slider-row">
+                  <label>Velocidad: <span id="lblSpeedVal">1.0x</span></label>
+                  <input type="range" id="sliderSpeed" min="0.2" max="3.0" step="0.1" value="1.0">
+                </div>
+
+                <div class="control-row slider-row">
+                  <label>Brillo: <span id="lblBrightnessVal">100%</span></label>
+                  <input type="range" id="sliderBrightness" min="10" max="100" value="100">
+                </div>
+
+                <div class="control-row slider-row">
+                  <label>Saturación: <span id="lblSatVal">90%</span></label>
+                  <input type="range" id="sliderSaturation" min="10" max="100" value="90">
+                </div>
+
+                <div class="control-row slider-row">
+                  <label>Filtro Ruido: <span id="lblThresholdVal">25%</span></label>
+                  <input type="range" id="sliderThreshold" min="1" max="100" value="25">
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
