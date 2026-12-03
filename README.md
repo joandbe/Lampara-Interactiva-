@@ -2,6 +2,12 @@
 
 Lienzo de arte sinestésico y aplicación web modular que traduce audio ambiental en tiempo real y perfiles emocionales en color, controlando de manera bidireccional una tira LED NeoPixel física a través de la API Web Serial y Arduino.
 
+## Demo
+
+[![Lámpara Interactiva en uso: calibración, paletas y rueda de colores](demo/demo.gif)](demo/demo.mp4)
+
+[Ver el video completo (MP4)](demo/demo.mp4)
+
 ---
 
 ## 💡 Descripción General del Proyecto
